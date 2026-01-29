@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎭 Narrative Fire/EMS Training Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .typing-animation {
+            overflow: hidden;
+            border-right: .15em solid orange;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: orange; }
+        }
+        .choice-hover:hover {
+            transform: scale(1.02);
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 text-white">
+    <div class="max-w-6xl mx-auto p-6">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <div class="inline-flex items-center justify-center w-20 h-20 bg-blue-500 rounded-full mb-6">
+                <span class="text-4xl">📖</span>
+            </div>
+            <h1 class="text-5xl font-bold mb-6 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                Interactive Fire/EMS Stories
+            </h1>
+            <p class="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+                Experience emergency response through immersive, narrative-driven scenarios
+            </p>
+        </div>
+
+        <!-- Demo Story -->
+        <div id="story-container" class="bg-black/30 backdrop-blur-sm rounded-xl p-8 mb-8">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold mb-6">Kitchen Fire with Family Drama</h2>
+                
+                <!-- Initial Setup -->
+                <div class="space-y-4 mb-8">
+                    <div class="bg-red-900/30 border border-red-500/30 rounded-lg p-4">
+                        <h3 class="font-semibold text-red-200 mb-2">📻 Dispatch</h3>
+                        <p class="text-red-100">"Engine 7, structure fire at 1247 Oak Street. Caller reports kitchen fire, everyone out of the building safely. Time out: 18:32."</p>
+                    </div>
+                    
+                    <div class="bg-blue-900/30 border border-blue-500/30 rounded-lg p-4">
+                        <h3 class="font-semibold text-blue-200 mb-2">👁️ On Arrival</h3>
+                        <p class="text-blue-100">As you step off the truck, the smell of burning grease hits you immediately. A single-story ranch house sits before you, with light smoke visible from the front windows and a woman in her seventies standing on the lawn, gesturing frantically toward the house.</p>
+                    </div>
+
+                    <div class="bg-purple-900/30 border border-purple-500/30 rounded-lg p-4">
+                        <h3 class="font-semibold text-purple-200 mb-2">💭 Your Thoughts</h3>
+                        <p class="text-purple-100 italic">This looks like a contained kitchen fire, but something about the woman's expression suggests there might be more to the story...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Story Moment -->
+            <div id="current-moment" class="prose prose-invert max-w-none mb-8">
+                <div class="typing-animation text-lg leading-relaxed text-gray-100 mb-6">
+                    The evening air carries the acrid smell of burning cooking oil mixed with something else—maybe electrical? Maria Santos approaches you quickly, her hands shaking slightly.
+                </div>
+                
+                <div id="dialogue-box" class="border-l-4 border-orange-400 bg-orange-900/20 pl-6 py-4 mb-8" style="display: none;">
+                    <div class="flex items-center space-x-2 mb-2">
+                        <span class="text-2xl">💬</span>
+                        <span class="font-semibold">Maria Santos</span>
+                        <span class="text-xs px-2 py-1 rounded bg-orange-600">panicked</span>
+                    </div>
+                    <p class="text-white italic">
+                        "Thank goodness you're here! It started in the kitchen, but I think... I think it might have spread. My husband is supposed to be at his doctor's appointment, but his car is still in the driveway. I tried calling his name but got no answer. The smoke was getting thick when I ran out."
+                    </p>
+                </div>
+
+                <div id="choices-container" style="display: none;">
+                    <h3 class="text-xl font-semibold mb-4">What do you do?</h3>
+                    <div class="space-y-4">
+                        <div class="choice-hover bg-white/5 hover:bg-white/10 border border-white/20 rounded-lg p-6 cursor-pointer transition-all duration-200 border-red-300" onclick="makeChoice('immediate_entry')">
+                            <div class="flex items-start space-x-4">
+                                <div class="text-2xl">⚡</div>
+                                <div class="flex-1">
+                                    <p class="text-lg font-medium mb-2">Tell Captain Chen you're going in immediately to search for the husband</p>
+                                    <p class="text-sm text-gray-300 mb-2">Your instinct is to act fast when someone might be in danger</p>
+                                    <p class="text-xs text-red-300 italic">💡 Quick action, but without full assessment</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="choice-hover bg-white/5 hover:bg-white/10 border border-white/20 rounded-lg p-6 cursor-pointer transition-all duration-200 border-green-300" onclick="makeChoice('size_up_first')">
+                            <div class="flex items-start space-x-4">
+                                <div class="text-2xl">🎯</div>
+                                <div class="flex-1">
+                                    <p class="text-lg font-medium mb-2">Suggest doing a quick 360-degree size-up while asking Maria more questions</p>
+                                    <p class="text-sm text-gray-300 mb-2">Get the full picture before committing resources</p>
+                                    <p class="text-xs text-green-300 italic">💡 Thorough approach, but takes time</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="choice-hover bg-white/5 hover:bg-white/10 border border-white/20 rounded-lg p-6 cursor-pointer transition-all duration-200 border-purple-300" onclick="makeChoice('split_approach')">
+                            <div class="flex items-start space-x-4">
+                                <div class="text-2xl">💭</div>
+                                <div class="flex-1">
+                                    <p class="text-lg font-medium mb-2">Have Captain Chen start the size-up while you calm Maria and get more information</p>
+                                    <p class="text-sm text-gray-300 mb-2">Trust your experience to handle multiple priorities</p>
+                                    <p class="text-xs text-purple-300 italic">💡 Balances urgency with information gathering</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Environmental Sidebar -->
+        <div class="grid lg:grid-cols-3 gap-8 mb-8">
+            <div class="lg:col-span-2"></div>
+            <div class="lg:col-span-1 space-y-6">
+                <!-- Environmental Details -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+                    <h3 class="font-semibold mb-4">Environmental Awareness</h3>
+                    
+                    <div class="space-y-4 text-sm">
+                        <div>
+                            <div class="flex items-center mb-2">
+                                <span class="mr-2">👁️</span>
+                                <span class="font-medium">What You See</span>
+                            </div>
+                            <ul class="space-y-1 text-gray-300">
+                                <li class="flex items-start">
+                                    <span class="text-blue-400 mr-2">•</span>
+                                    Light smoke from kitchen window
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-blue-400 mr-2">•</span>
+                                    Husband's car in driveway
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-blue-400 mr-2">•</span>
+                                    Porch light illuminating smoke
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center mb-2">
+                                <span class="mr-2">👂</span>
+                                <span class="font-medium">What You Hear</span>
+                            </div>
+                            <ul class="space-y-1 text-gray-300">
+                                <li class="flex items-start">
+                                    <span class="text-green-400 mr-2">•</span>
+                                    Faint crackling from inside
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-green-400 mr-2">•</span>
+                                    Woman's labored breathing
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center mb-2">
+                                <span class="mr-2">👃</span>
+                                <span class="font-medium">What You Smell</span>
+                            </div>
+                            <ul class="space-y-1 text-gray-300">
+                                <li class="flex items-start">
+                                    <span class="text-yellow-400 mr-2">•</span>
+                                    Burning cooking oil
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-yellow-400 mr-2">•</span>
+                                    Electrical burning smell
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Why This Works Better -->
+        <div class="bg-white/5 backdrop-blur-sm rounded-xl p-8">
+            <h2 class="text-2xl font-bold text-center mb-8">Why Story-Based Training?</h2>
+            <div class="grid md:grid-cols-2 gap-8 text-center">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4 text-red-400">❌ Traditional Quiz Format</h3>
+                    <ul class="space-y-2 text-gray-400 text-sm text-left">
+                        <li>"What is your first priority? A) B) C) D)"</li>
+                        <li>Right vs wrong answers</li>
+                        <li>Disconnected from reality</li>
+                        <li>No emotional engagement</li>
+                        <li>Limited learning depth</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-4 text-green-400">✅ Interactive Story Format</h3>
+                    <ul class="space-y-2 text-gray-400 text-sm text-left">
+                        <li>Rich narrative puts you in the scene</li>
+                        <li>Multiple valid approaches</li>
+                        <li>Realistic decision-making process</li>
+                        <li>Emotional connection to outcomes</li>
+                        <li>Deep reflection and learning</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let step = 0;
+        
+        function startDemo() {
+            // Auto-progress the demo
+            setTimeout(() => {
+                document.getElementById('dialogue-box').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('choices-container').style.display = 'block';
+                }, 2000);
+            }, 4000);
+        }
+
+        function makeChoice(choiceId) {
+            const outcomes = {
+                'immediate_entry': {
+                    title: 'Quick Response Path',
+                    story: 'You rush toward the house with Captain Chen close behind. "Wait!" Maria calls out, "There might be a back entrance!" You pause momentarily, realizing you acted on instinct...',
+                    consequence: 'Your quick thinking saved time, but you missed gathering crucial information about the house layout.',
+                    learning: 'Sometimes urgency must be balanced with situational awareness.'
+                },
+                'size_up_first': {
+                    title: 'Methodical Approach',
+                    story: 'You and Captain Chen begin a systematic 360-degree assessment. As you round the back of the house, you discover heavy smoke pouring from the rear bedroom window - the fire has spread beyond the kitchen.',
+                    consequence: 'Your thorough approach reveals the true scope of the incident, allowing for better tactical decisions.',
+                    learning: 'Taking time for proper size-up often prevents tactical mistakes.'
+                },
+                'split_approach': {
+                    title: 'Coordinated Response',
+                    story: 'While Captain Chen starts the size-up, you kneel beside Maria. "Maria, tell me about your husband\'s mobility. Any breathing problems?" Her answers reveal he uses oxygen at night and may have been napping...',
+                    consequence: 'Your balanced approach gathers both tactical and victim information simultaneously.',
+                    learning: 'Effective incident management often requires parallel information gathering.'
+                }
+            };
+
+            const outcome = outcomes[choiceId];
+            
+            // Hide choices and show outcome
+            document.getElementById('choices-container').style.display = 'none';
+            
+            // Create outcome display
+            const outcomeHtml = `
+                <div class="bg-gradient-to-r from-blue-900/50 to-purple-900/50 rounded-xl p-8 mt-8">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-300">${outcome.title}</h3>
+                    <div class="space-y-4">
+                        <div class="prose prose-invert max-w-none">
+                            <p class="text-lg leading-relaxed">${outcome.story}</p>
+                        </div>
+                        <div class="bg-green-900/30 border border-green-500/30 rounded-lg p-4">
+                            <h4 class="font-semibold text-green-200 mb-2">🎯 Consequence</h4>
+                            <p class="text-green-100">${outcome.consequence}</p>
+                        </div>
+                        <div class="bg-blue-900/30 border border-blue-500/30 rounded-lg p-4">
+                            <h4 class="font-semibold text-blue-200 mb-2">📚 Learning Point</h4>
+                            <p class="text-blue-100 italic">"${outcome.learning}"</p>
+                        </div>
+                        <div class="text-center mt-6">
+                            <button onclick="resetDemo()" class="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold py-3 px-8 rounded-lg transition-all duration-300">
+                                🔄 Try Different Choice
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('current-moment').innerHTML += outcomeHtml;
+        }
+
+        function resetDemo() {
+            location.reload();
+        }
+
+        // Start the demo when page loads
+        window.onload = startDemo;
+    </script>
+</body>
+</html>
